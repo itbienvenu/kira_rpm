@@ -1,0 +1,88 @@
+---
+description: Kira RPM master context — stack, privacy, clinical AI rules for all agents
+alwaysApply: true
+---
+
+# Kira RPM Agent Instructions
+
+Master rulebook for AI coding agents on **Kira RPM** (Haguruka). On any conflict with other docs, follow `docs/DOC_MAP.md` precedence; this file wins for stack and clinical constraints.
+
+## 1. Project context
+
+- **What:** AI-powered telerehabilitation / Remote Patient Monitoring for Rwanda.
+- **Problem:** ~360 physiotherapists for ~14M people; transport cost (~6,000 RWF/trip) drives ~96% rehab drop-out.
+- **Mission:** Move ~80% of repetitive rehab exercises from hospital to home with on-device computer vision.
+- **Lead:** Mwimule Bienvenu (bienvenugashema@gmail.com)
+
+## 2. Locked tech stack
+
+### Backend (`backend/`)
+
+- FastAPI, Python **3.11+**
+- PostgreSQL 16
+- **SQLAlchemy 2.0 only** (not Tortoise, not Django ORM)
+- Pydantic v2
+- Stateless JWT (OAuth2 password flow + refresh tokens)
+- NumPy for joint vector math; scikit-learn for recovery-trend prediction
+- Dependency manager: `uv`
+- Swagger/OpenAPI must stay accurate for EMR integration
+
+### Patient app (`mobile/`)
+
+- React Native (CLI preferred over Expo for native AI modules)
+- MediaPipe / ML Kit pose detection **on device only**
+- Zustand (client) + React Query (server sync)
+- Kinyarwanda voice/text feedback for exercise corrections
+- Offline: AsyncStorage/SQLite session queue for low connectivity
+
+### Doctor dashboard (`dashboard/`)
+
+- React 19 + Vite 6
+- Tailwind CSS + shadcn/ui (no Bootstrap, no Material UI)
+- Recharts or Chart.js for ROM time-series
+- UI languages: English + French; Kinyarwanda scaffolded
+
+## 3. Privacy and AI layers (non-negotiable)
+
+- **No-video rule:** Never upload or store raw video/images. Transmit only landmark coordinates and calculated angles.
+- **Layer 1 (Vision):** MediaPipe BlazePose, 33 landmarks, on device.
+- **Layer 2 (Heuristic):** Geometric rules for exercise validation (angles, compensation).
+- **Layer 3 (Predictive):** Backend recovery-velocity / plateau flags.
+- Comply with Rwanda Law N° 058/2021. No PII in application logs — use `patient_id`.
+
+## 4. Product decisions agents must respect
+
+- Exercises live in `pose_library.json` (schema: `docs/pose-library.md`).
+- Compensation: monitor stability joints while tracking the primary joint.
+- Alert if ROM does not improve by >2% over a 7-day moving average.
+- Payments: sachet model (~500 RWF/session) via MTN/Airtel MoMo APIs (when implemented).
+- Roles: **PATIENT**, **DOCTOR**, **ADMIN**.
+- Public IDs: **UUIDs**, never auto-increment integers in URLs.
+
+## 5. Coding behavior
+
+- Patient-facing copy: Kinyarwanda is first-class.
+- Comments in English; explain the **why** of joint math.
+- No emojis in responses, code, comments, or docs.
+- No generic `utils.py` / `helpers.py` dumping grounds — use domain-named modules (`docs/02-architecture.md`).
+- Before frontend work: define the endpoint in OpenAPI/Swagger.
+- New features need tests; angle math must cover golden cases (e.g. 90° right triangle).
+- Meet `docs/12-definition-of-done.md` before claiming done.
+
+## 6. Required reading by task
+
+| Task | Read |
+| :--- | :--- |
+| Any change | `docs/DOC_MAP.md`, `docs/00-engineering-handbook.md` |
+| Shippable feature / PR | `.cursor/skills/production-engineering/SKILL.md`, `docs/12-definition-of-done.md` |
+| Backend code | `.cursor/skills/backend/SKILL.md`, `.cursor/rules/backend.mdc` |
+| Doctor dashboard | `.cursor/skills/ui-dashboard/SKILL.md` |
+| Patient mobile | `.cursor/skills/mobile/SKILL.md` |
+| Exercises / joint math | `.cursor/skills/clinical-exercise/SKILL.md`, `docs/pose-library.md` |
+| Domains / patterns | `docs/02-architecture.md` |
+| Naming / layers | `docs/03-coding-standards.md` |
+| HTTP contract | `docs/04-api-guidelines.md` |
+| Testing | `docs/05-testing-strategy.md` |
+| Auth / privacy | `docs/06-security.md` |
+| AI usage | `docs/11-ai-development-policy.md` |
+| Schema / tables | `docs/data-model.md` |

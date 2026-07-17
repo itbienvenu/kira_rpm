@@ -1,0 +1,46 @@
+---
+description: FastAPI/Python backend rules — layers, async, errors, tests
+globs: backend/**/*.py
+alwaysApply: false
+---
+
+# Kira RPM Backend Rules
+
+Applies when editing `backend/**/*.py`. Stack locks live in `kira-rpm.mdc`. Error JSON shape lives in `docs/04-api-guidelines.md`.
+
+## Stack
+
+- Python 3.11+, FastAPI, SQLAlchemy 2.0, Pydantic v2
+- Manage deps with `uv`
+- Never introduce Django packages or Tortoise ORM
+
+## Architecture
+
+- No business logic in routers — parse request, call service, return response
+- Repository pattern for DB access; service layer for clinical/business logic
+- Inject DB sessions and services with FastAPI `Depends`
+- No raw SQL unless explicitly approved in the task
+- Python modules/files: `snake_case.py`; classes: `PascalCase`
+
+## Async
+
+- Prefer `async def` for endpoints and I/O-bound services/repositories
+- Pure CPU joint-math helpers may stay sync and be called from async services
+
+## Auth and safety
+
+- Every endpoint requires authorization unless it is an explicitly public auth route
+- Enforce RBAC: PATIENT / DOCTOR / ADMIN
+- Ownership checks on every resource access
+- Raise `KiraBaseException` subclasses; never leak stack traces or table names
+
+## Errors and logging
+
+- Response body must match the Kira envelope in `docs/04-api-guidelines.md` (not RFC 7807)
+- Log important business events; never log PII (names, phones, raw video)
+- Use rotating file logging as described in `docs/03-coding-standards.md`
+
+## Tests
+
+- Every new feature requires tests
+- Any angle-calculation change needs golden-input tests before merge
