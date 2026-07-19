@@ -5,7 +5,10 @@ __pycache__/
 .ruff_cache/
 *.db
 .env
-backend/logs/
+**/logs/
+*.log
 backend/.venv/
+dashboard/dist/
+dashboard/node_modules/
 *.egg-info/
 .DS_Store

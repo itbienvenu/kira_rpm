@@ -70,9 +70,12 @@ uv run uvicorn app.main:app --reload
 
 ```bash
 cd dashboard
+cp .env.example .env
 npm install
 npm run dev
 ```
+
+Open http://127.0.0.1:5173 — see [dashboard/README.md](dashboard/README.md).
 
 ### Mobile
 

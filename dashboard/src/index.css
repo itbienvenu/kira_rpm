@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Source Sans 3", "Segoe UI", sans-serif;
+  --font-display: "IBM Plex Sans", "Source Sans 3", sans-serif;
+  --color-ink: #0b171d;
+  --color-muted: #5a6a74;
+  --color-surface: #eef3f5;
+  --color-panel: #ffffff;
+  --color-line: #d4dee4;
+  --color-brand: #0b6b6b;
+  --color-brand-strong: #074f4f;
+  --color-brand-soft: #d9efef;
+  --color-danger: #b42318;
+  --color-warning: #b54708;
+  --color-success: #067647;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background:
+      radial-gradient(1200px 500px at 0% -10%, rgba(11, 107, 107, 0.12), transparent 55%),
+      radial-gradient(900px 400px at 100% 0%, rgba(7, 79, 79, 0.06), transparent 50%),
+      linear-gradient(180deg, #f7fafb 0%, var(--color-surface) 48%, #e9eef1 100%);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .animate-enter {
+    animation: enter 420ms ease-out both;
+  }
+
+  .animate-enter-delay {
+    animation: enter 520ms ease-out 80ms both;
+  }
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

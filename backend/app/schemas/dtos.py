@@ -130,3 +130,38 @@ class AiPoseValidateResponse(BaseModel):
     error_code: str | None = None
     message: str | None = None
     details: dict = Field(default_factory=dict)
+
+
+class AssignmentCreate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    exercise_code: str = Field(pattern=r"^[a-z0-9_]+$")
+    target_reps: int = Field(ge=1, le=100)
+    sessions_per_week: int = Field(default=3, ge=1, le=14)
+    notes: str | None = Field(default=None, max_length=1000)
+
+
+class AssignmentUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    status: str = Field(description="ACTIVE | COMPLETED | CANCELLED")
+    target_reps: int | None = Field(default=None, ge=1, le=100)
+    sessions_per_week: int | None = Field(default=None, ge=1, le=14)
+    notes: str | None = Field(default=None, max_length=1000)
+
+
+class AssignmentPublic(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    patient_id: UUID
+    doctor_id: UUID
+    exercise_code: str
+    target_reps: int
+    sessions_per_week: int
+    notes: str | None
+    status: str
+    created_at: datetime
+    updated_at: datetime
+    exercise_name: dict[str, str] | None = None
+

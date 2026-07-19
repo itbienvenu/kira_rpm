@@ -131,3 +131,58 @@ async def test_ready(client):
     response = await client.get("/api/v1/ready")
     assert response.status_code == 200
     assert response.json()["data"]["status"] == "ready"
+
+
+async def test_assign_exercise_to_patient(client):
+    doctor = await client.post(
+        "/api/v1/auth/register",
+        json={
+            "email": "assign_doc@example.com",
+            "password": "securepass1",
+            "full_name": "Assign Doc",
+            "role": "DOCTOR",
+        },
+    )
+    doctor_id = doctor.json()["data"]["user_id"]
+    doctor_token = doctor.json()["data"]["access_token"]
+
+    patient = await client.post(
+        "/api/v1/auth/register",
+        json={
+            "email": "assign_pat@example.com",
+            "password": "securepass1",
+            "full_name": "Assign Patient",
+            "role": "PATIENT",
+            "assigned_doctor_id": doctor_id,
+        },
+    )
+    patient_id = patient.json()["data"]["user_id"]
+
+    created = await client.post(
+        f"/api/v1/assignments/patient/{patient_id}",
+        headers={"Authorization": f"Bearer {doctor_token}"},
+        json={
+            "exercise_code": "knee_flexion_seated",
+            "target_reps": 12,
+            "sessions_per_week": 4,
+            "notes": "Focus on controlled flexion",
+        },
+    )
+    assert created.status_code == 201, created.text
+    assert created.json()["data"]["status"] == "ACTIVE"
+    assert created.json()["data"]["target_reps"] == 12
+
+    listed = await client.get(
+        f"/api/v1/assignments/patient/{patient_id}",
+        headers={"Authorization": f"Bearer {doctor_token}"},
+    )
+    assert listed.status_code == 200
+    assert listed.json()["data"]["total_count"] == 1
+
+    overview = await client.get(
+        "/api/v1/assignments/overview",
+        headers={"Authorization": f"Bearer {doctor_token}"},
+    )
+    assert overview.status_code == 200
+    assert overview.json()["data"]["patient_count"] >= 1
+    assert overview.json()["data"]["active_assignments"] >= 1

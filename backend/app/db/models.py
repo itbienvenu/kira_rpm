@@ -43,6 +43,50 @@ class User(Base):
         back_populates="patient",
         foreign_keys="RehabSession.patient_id",
     )
+    exercise_assignments: Mapped[list["ExerciseAssignment"]] = relationship(
+        back_populates="patient",
+        foreign_keys="ExerciseAssignment.patient_id",
+    )
+
+
+class AssignmentStatus(str, enum.Enum):
+    ACTIVE = "ACTIVE"
+    COMPLETED = "COMPLETED"
+    CANCELLED = "CANCELLED"
+
+
+class ExerciseAssignment(Base):
+    """Doctor-prescribed exercise protocol for a patient."""
+
+    __tablename__ = "exercise_assignments"
+    __table_args__ = (
+        Index("ix_assignments_patient_status", "patient_id", "status"),
+        Index("ix_assignments_doctor_created", "doctor_id", "created_at"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    patient_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("users.id"), nullable=False, index=True
+    )
+    doctor_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("users.id"), nullable=False, index=True
+    )
+    exercise_code: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    target_reps: Mapped[int] = mapped_column(Integer, nullable=False)
+    sessions_per_week: Mapped[int] = mapped_column(Integer, nullable=False, default=3)
+    notes: Mapped[str | None] = mapped_column(String(1000), nullable=True)
+    status: Mapped[AssignmentStatus] = mapped_column(
+        Enum(AssignmentStatus), nullable=False, default=AssignmentStatus.ACTIVE
+    )
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+    patient: Mapped[User] = relationship(
+        back_populates="exercise_assignments",
+        foreign_keys=[patient_id],
+    )
 
 
 class RehabSession(Base):

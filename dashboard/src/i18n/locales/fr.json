@@ -1,0 +1,79 @@
+{
+  "app": {
+    "name": "Kira RPM",
+    "tagline": "Centre de suivi clinique",
+    "language": "Langue"
+  },
+  "nav": {
+    "overview": "Vue d'ensemble",
+    "patients": "Patients",
+    "signOut": "Déconnexion"
+  },
+  "login": {
+    "title": "Accès clinicien",
+    "subtitle": "Suivi sécurisé des patients de rééducation assignés au Rwanda.",
+    "email": "E-mail professionnel",
+    "password": "Mot de passe",
+    "submit": "Entrer au tableau de bord",
+    "submitting": "Authentification…",
+    "hint": "Comptes médecin ou admin uniquement.",
+    "forbiddenRole": "Cet espace est réservé aux médecins et administrateurs.",
+    "brandLine": "Haguruka · Surveillance à distance"
+  },
+  "overview": {
+    "title": "Vue clinique",
+    "subtitle": "Charge de patients et prescriptions actives.",
+    "patients": "Patients assignés",
+    "assignments": "Prescriptions actives",
+    "ctaPatients": "Voir les patients",
+    "loading": "Chargement…"
+  },
+  "patients": {
+    "title": "Caseload patients",
+    "subtitle": "Ouvrez un dossier pour prescrire et suivre le ROM.",
+    "empty": "Aucun patient ne vous est encore assigné.",
+    "loading": "Chargement…",
+    "name": "Patient",
+    "email": "Contact",
+    "actions": "Actions",
+    "view": "Ouvrir",
+    "count": "{{count}} patients"
+  },
+  "patientDetail": {
+    "back": "Retour",
+    "sessions": "Séances terminées",
+    "romChart": "Tendance d'amplitude (degrés)",
+    "assignments": "Exercices prescrits",
+    "empty": "Aucune séance. Assignez un exercice pour commencer.",
+    "emptyAssignments": "Aucune prescription. Assignez un exercice ci-dessous.",
+    "loading": "Chargement du dossier…",
+    "started": "Début",
+    "exercise": "Exercice",
+    "reps": "Répétitions",
+    "maxRom": "ROM max (°)",
+    "minRom": "ROM min (°)",
+    "confidence": "Confiance IA",
+    "target": "Répétitions cibles",
+    "perWeek": "Séances / semaine",
+    "status": "Statut",
+    "cancel": "Annuler",
+    "complete": "Terminer",
+    "notes": "Notes cliniques"
+  },
+  "assign": {
+    "title": "Assigner un exercice",
+    "subtitle": "Prescrire depuis la bibliothèque de poses validée.",
+    "exercise": "Protocole d'exercice",
+    "selectExercise": "Choisir un exercice",
+    "targetReps": "Répétitions cibles",
+    "sessionsPerWeek": "Séances par semaine",
+    "notes": "Notes du plan de soins",
+    "notesPlaceholder": "ex. Éviter la compensation du tronc",
+    "submit": "Assigner au patient",
+    "submitting": "Enregistrement…"
+  },
+  "common": {
+    "error": "Une erreur s'est produite",
+    "retry": "Réessayer"
+  }
+}

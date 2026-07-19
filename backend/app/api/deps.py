@@ -6,9 +6,11 @@ from app.core.exceptions import AuthException
 from app.core.security import decode_access_token, parse_user_id
 from app.db.models import User
 from app.db.session import get_db
+from app.repositories.assignment_repository import AssignmentRepository
 from app.repositories.pose_library_repository import PoseLibraryRepository
 from app.repositories.session_repository import SessionRepository
 from app.repositories.user_repository import UserRepository
+from app.services.assignment_service import AssignmentService
 from app.services.auth_service import AuthService
 from app.services.exercise_catalog_service import ExerciseCatalogService
 from app.services.patient_directory_service import PatientDirectoryService
@@ -47,3 +49,11 @@ def get_patient_directory_service(
     db: AsyncSession = Depends(get_db),
 ) -> PatientDirectoryService:
     return PatientDirectoryService(UserRepository(db))
+
+
+def get_assignment_service(db: AsyncSession = Depends(get_db)) -> AssignmentService:
+    return AssignmentService(
+        AssignmentRepository(db),
+        UserRepository(db),
+        PoseLibraryRepository(),
+    )

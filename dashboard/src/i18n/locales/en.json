@@ -1,0 +1,79 @@
+{
+  "app": {
+    "name": "Kira RPM",
+    "tagline": "Clinical recovery command center",
+    "language": "Language"
+  },
+  "nav": {
+    "overview": "Overview",
+    "patients": "Patients",
+    "signOut": "Sign out"
+  },
+  "login": {
+    "title": "Clinician access",
+    "subtitle": "Secure monitoring for assigned rehab patients across Rwanda.",
+    "email": "Work email",
+    "password": "Password",
+    "submit": "Enter dashboard",
+    "submitting": "Authenticating…",
+    "hint": "Doctor or admin accounts only. Patient apps use a separate login.",
+    "forbiddenRole": "This workspace is reserved for doctors and clinic admins.",
+    "brandLine": "Haguruka · Remote Patient Monitoring"
+  },
+  "overview": {
+    "title": "Clinical overview",
+    "subtitle": "At-a-glance caseload and active prescriptions.",
+    "patients": "Assigned patients",
+    "assignments": "Active prescriptions",
+    "ctaPatients": "Review patients",
+    "loading": "Loading overview…"
+  },
+  "patients": {
+    "title": "Patient caseload",
+    "subtitle": "Open a record to prescribe exercises and review ROM progress.",
+    "empty": "No patients are assigned to you yet.",
+    "loading": "Loading caseload…",
+    "name": "Patient",
+    "email": "Contact",
+    "actions": "Actions",
+    "view": "Open record",
+    "count": "{{count}} in caseload"
+  },
+  "patientDetail": {
+    "back": "Back to caseload",
+    "sessions": "Completed sessions",
+    "romChart": "Range of motion trend (degrees)",
+    "assignments": "Prescribed exercises",
+    "empty": "No sessions uploaded yet. Assign an exercise to begin home monitoring.",
+    "emptyAssignments": "No prescriptions yet. Assign an exercise below.",
+    "loading": "Loading clinical record…",
+    "started": "Started",
+    "exercise": "Exercise",
+    "reps": "Reps",
+    "maxRom": "Max ROM (°)",
+    "minRom": "Min ROM (°)",
+    "confidence": "AI confidence",
+    "target": "Target reps",
+    "perWeek": "Sessions / week",
+    "status": "Status",
+    "cancel": "Cancel",
+    "complete": "Mark complete",
+    "notes": "Clinical notes"
+  },
+  "assign": {
+    "title": "Assign exercise",
+    "subtitle": "Prescribe from the validated pose library. Thresholds stay on-device for the patient app.",
+    "exercise": "Exercise protocol",
+    "selectExercise": "Select an exercise",
+    "targetReps": "Target repetitions",
+    "sessionsPerWeek": "Sessions per week",
+    "notes": "Notes for the care plan",
+    "notesPlaceholder": "e.g. Avoid compensatory trunk lean; slow eccentric phase",
+    "submit": "Assign to patient",
+    "submitting": "Saving prescription…"
+  },
+  "common": {
+    "error": "Something went wrong",
+    "retry": "Retry"
+  }
+}
