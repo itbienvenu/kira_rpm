@@ -77,15 +77,17 @@ npm run dev
 
 Open http://127.0.0.1:5173 — see [dashboard/README.md](dashboard/README.md).
 
-### Mobile
+### Mobile (patient app)
+
+Prefer **GitHub Actions → Android APK Release** for a MediaPipe APK (see [mobile/README.md](mobile/README.md)).
+
+Local Expo Go (limited, no MediaPipe):
 
 ```bash
-cd mobile
-npm install
-npx react-native start
+cd mobile && npm install && npx expo start
 ```
 
-Env vars: [docs/09-deployment.md](docs/09-deployment.md). Never commit secrets.
+Set `EXPO_PUBLIC_API_BASE_URL` to your PC LAN IP. Backend: `--host 0.0.0.0`. Demo: `patient@kira.rw` / `securepass1`.
 
 ## Core product rules
 

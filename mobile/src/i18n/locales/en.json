@@ -1,0 +1,64 @@
+{
+  "app": {
+    "name": "Kira RPM",
+    "tagline": "Home rehab exercises"
+  },
+  "consent": {
+    "title": "Informed consent",
+    "body": "This app uses your camera only on this device to measure joints. No video or photos are uploaded. Only joint numbers and angles are sent.",
+    "accept": "I agree and continue",
+    "law": "Rwanda Law N° 058/2021"
+  },
+  "login": {
+    "title": "Patient sign in",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "hint": "Use a PATIENT account",
+    "patientOnly": "This app is for patients only."
+  },
+  "home": {
+    "hello": "Hello, {{name}}",
+    "assignments": "Your prescribed exercises",
+    "empty": "No exercises yet. Wait for your doctor to assign one.",
+    "start": "Start",
+    "sync": "Sync pending",
+    "pending": "{{count}} waiting offline",
+    "synced": "Synced: {{synced}}"
+  },
+  "session": {
+    "title": "Exercise session",
+    "reps": "Reps",
+    "angle": "Angle (°)",
+    "confidence": "Confidence",
+    "start": "Start",
+    "finish": "Finish & save",
+    "saving": "Saving…",
+    "privacy": "Camera stays on-device — no video upload",
+    "feedbackLow": "Low AI confidence — hold still",
+    "done": "Session saved.",
+    "engine": "AI: {{engine}} (on-device)",
+    "engineExpoGo": "Coach + camera (Expo Go)"
+  },
+  "coach": {
+    "label": "Kira coach",
+    "framing": "Fit your whole body in the camera. Look at the camera.",
+    "start": "Begin the movement. Slow and controlled.",
+    "lowConfidence": "I cannot see you clearly. Move into better light.",
+    "tooFast": "Slow down.",
+    "tooSlow": "Move a bit faster.",
+    "incorrectForm": "Try again with better form. Keep stable.",
+    "encourage": "You are doing well. Keep going.",
+    "encourageFlex": "Flex further.",
+    "encourageExtend": "Extend further.",
+    "almostDone": "Almost done. One more!",
+    "complete": "Finished! Great work.",
+    "repDone": "Nice! Rep {{reps}} / {{target}}"
+  },
+  "common": {
+    "error": "Something went wrong",
+    "retry": "Retry",
+    "signOut": "Sign out"
+  }
+}

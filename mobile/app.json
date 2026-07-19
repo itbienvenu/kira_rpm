@@ -1,0 +1,58 @@
+{
+  "expo": {
+    "name": "Kira RPM Patient",
+    "slug": "kira-rpm-patient",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "kira-rpm",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "rw.kira.rpm.patient",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Kira uses the camera on this device only to measure joints. Video is never uploaded."
+      }
+    },
+    "android": {
+      "package": "rw.kira.rpm.patient",
+      "usesCleartextTraffic": true,
+      "adaptiveIcon": {
+        "backgroundColor": "#0b6b6b",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": ["CAMERA", "android.permission.CAMERA"],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-dev-client",
+      "expo-secure-store",
+      [
+        "react-native-vision-camera",
+        {
+          "cameraPermissionText": "Kira uses the camera on this device only to measure joints. Video is never uploaded.",
+          "enableMicrophonePermission": false
+        }
+      ],
+      [
+        "./node_modules/expo-vision-camera-v4-mediapipe/plugin/index.js",
+        {
+          "numHands": 1,
+          "minDetectionConfidence": 0.5,
+          "minPresenceConfidence": 0.5,
+          "minTrackingConfidence": 0.5,
+          "enablePose": true,
+          "enableFace": false
+        }
+      ]
+    ],
+    "extra": {
+      "apiBaseUrl": "http://192.168.1.178:8000"
+    }
+  }
+}

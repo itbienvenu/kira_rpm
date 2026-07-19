@@ -1,0 +1,64 @@
+{
+  "app": {
+    "name": "Kira RPM",
+    "tagline": "Imyitozo yo kwivuza mu rugo"
+  },
+  "consent": {
+    "title": "Uruhushya rw'amakuru",
+    "body": "Iyi porogaramu ikoresha kamera ku gice cyawe gusa kugira ngo ibare iminyago. Nta video cyangwa amafoto byoherezwa ku murandasi. Byoherezwa ni imibare y'iminyago n'amafaranga gusa.",
+    "accept": "Nemeye gukomeza",
+    "law": "Amategeko y'u Rwanda N° 058/2021"
+  },
+  "login": {
+    "title": "Injira nka umurwayi",
+    "email": "Imeri",
+    "password": "Ijambo ry'ibanga",
+    "submit": "Injira",
+    "submitting": "Turimo kwinjira…",
+    "hint": "Koresha konti ya PATIENT",
+    "patientOnly": "Iyi porogaramu ni iy'abarwayi gusa."
+  },
+  "home": {
+    "hello": "Muraho, {{name}}",
+    "assignments": "Imyitozo wasabwe",
+    "empty": "Nta myitozo ihari. Tegereza muganga akwandikire.",
+    "start": "Tangira",
+    "sync": "Kwohereza ibitegereje",
+    "pending": "{{count}} bihuriye offline",
+    "synced": "Byoherejwe: {{synced}}"
+  },
+  "session": {
+    "title": "Umukino w'imyitozo",
+    "reps": "Inshuro",
+    "angle": "Impande (°)",
+    "confidence": "Icyizere",
+    "start": "Tangira",
+    "finish": "Rangiza no kubika",
+    "saving": "Birabikwa…",
+    "privacy": "Kamera iri ku gice cyawe — nta video ioherezwa",
+    "feedbackLow": "Tegereza icyizere cyiza cy'AI",
+    "done": "Byagenze neza. Umukino wabitswe.",
+    "engine": "AI: {{engine}} (ku gice)",
+    "engineExpoGo": "Umwarimu + kamera (Expo Go)"
+  },
+  "coach": {
+    "label": "Umwarimu wa Kira",
+    "framing": "Shyira umubiri wose mu kamera. Reba kamera.",
+    "start": "Tangira gukora. Genda buhoro kandi neza.",
+    "lowConfidence": "Sinzabona neza. Gerageza kuba mu kirere kiza.",
+    "tooFast": "Genda buhoro.",
+    "tooSlow": "Ongera umuvuduko gato.",
+    "incorrectForm": "Kongera ugerageze neza. Komeza umubiri.",
+    "encourage": "Uri gukora neza. Komeza.",
+    "encourageFlex": "Gonda neza.",
+    "encourageExtend": "Kurura neza.",
+    "almostDone": "Hafi yarangiye. Inshuro imwe!",
+    "complete": "Byarangiye! Wakoze neza.",
+    "repDone": "Neza! Inshuro {{reps}} / {{target}}"
+  },
+  "common": {
+    "error": "Habaye ikibazo",
+    "retry": "Ongera ugerageze",
+    "signOut": "Sohoka"
+  }
+}
