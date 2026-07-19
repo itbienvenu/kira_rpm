@@ -57,11 +57,14 @@ KIRA_RPM/
 
 ```bash
 cd backend
-uv sync
+cp .env.example .env
+uv sync --group dev
 uv run uvicorn app.main:app --reload
 ```
 
-OpenAPI: `http://localhost:8000/docs`
+- OpenAPI: http://127.0.0.1:8000/docs
+- Details: [backend/README.md](backend/README.md)
+- Tests: `cd backend && uv run pytest`
 
 ### Dashboard
 

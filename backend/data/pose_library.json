@@ -1,0 +1,86 @@
+{
+  "version": "0.1.0-mock",
+  "status": "DRAFT_MOCK_NOT_CLINICALLY_VALIDATED",
+  "exercises": [
+    {
+      "code": "knee_flexion_seated",
+      "name": {
+        "en": "Seated knee flexion",
+        "fr": "Flexion du genou assis",
+        "rw": "Kugonda urukwi utuye"
+      },
+      "primary_joint": "LEFT_KNEE",
+      "vertex": "LEFT_KNEE",
+      "point_a": "LEFT_HIP",
+      "point_b": "LEFT_ANKLE",
+      "min_angle_deg": 40,
+      "max_angle_deg": 160,
+      "target_reps": 10,
+      "stabilization_rules": [
+        {
+          "id": "trunk_lean",
+          "joints": ["LEFT_SHOULDER", "RIGHT_SHOULDER", "LEFT_HIP", "RIGHT_HIP"],
+          "max_tilt_deg": 15,
+          "severity": "medium"
+        }
+      ],
+      "feedback": {
+        "too_slow": {
+          "en": "Move a bit faster",
+          "rw": "Ongera umuvuduko gato",
+          "audio": "feedback_too_slow.mp3"
+        },
+        "too_fast": {
+          "en": "Slow down",
+          "rw": "Genda buhoro",
+          "audio": "feedback_too_fast.mp3"
+        },
+        "incorrect_form": {
+          "en": "Try again with better form",
+          "rw": "Kongera ugerageze neza",
+          "audio": "feedback_incorrect_form.mp3"
+        }
+      }
+    },
+    {
+      "code": "shoulder_flexion_seated",
+      "name": {
+        "en": "Seated shoulder flexion",
+        "fr": "Flexion de l'épaule assis",
+        "rw": "Kuzamura ukuboko utuye"
+      },
+      "primary_joint": "LEFT_SHOULDER",
+      "vertex": "LEFT_SHOULDER",
+      "point_a": "LEFT_HIP",
+      "point_b": "LEFT_ELBOW",
+      "min_angle_deg": 20,
+      "max_angle_deg": 160,
+      "target_reps": 8,
+      "stabilization_rules": [
+        {
+          "id": "elbow_lock",
+          "joints": ["LEFT_SHOULDER", "LEFT_ELBOW", "LEFT_WRIST"],
+          "max_tilt_deg": 20,
+          "severity": "low"
+        }
+      ],
+      "feedback": {
+        "too_slow": {
+          "en": "Move a bit faster",
+          "rw": "Ongera umuvuduko gato",
+          "audio": "feedback_too_slow.mp3"
+        },
+        "too_fast": {
+          "en": "Slow down",
+          "rw": "Genda buhoro",
+          "audio": "feedback_too_fast.mp3"
+        },
+        "incorrect_form": {
+          "en": "Keep your arm straighter",
+          "rw": "Komeza ukuboko gutazigama",
+          "audio": "feedback_incorrect_form.mp3"
+        }
+      }
+    }
+  ]
+}
