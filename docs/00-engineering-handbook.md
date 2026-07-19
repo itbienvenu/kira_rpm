@@ -26,6 +26,7 @@ This handbook is how engineering is practiced on **Kira RPM** — SDLC, standard
 | — | [Templates](templates/) | PR, incident |
 | — | [Data model](data-model.md) | Entities (domain appendix) |
 | — | [Pose library](pose-library.md) | Exercise schema (domain appendix) |
+| 13 | [Mock data & AI validation](13-mock-data-and-ai-validation.md) | Fixtures + schemas for AI/session truth |
 
 Agent playbooks: `.cursor/skills/`. Always-on constraints: `.cursor/rules/`.
 

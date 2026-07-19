@@ -1,0 +1,92 @@
+{
+  "description": "Each case must FAIL schema and/or clinical plausibility checks. Used in tests.",
+  "cases": [
+    {
+      "id": "missing_required_landmark",
+      "expect": "schema_fail",
+      "payload": {
+        "source": "mediapipe_blazepose_mock",
+        "timestamp_ms": 1300,
+        "exercise_code": "knee_flexion_seated",
+        "frame_id": "bad-001",
+        "landmarks": [
+          { "name": "LEFT_KNEE", "x": 0.44, "y": 0.72, "z": 0.02, "visibility": 0.96 }
+        ],
+        "derived": {
+          "primary_joint": "LEFT_KNEE",
+          "angle_deg": 95.2,
+          "confidence": 0.91,
+          "rep_candidate": false,
+          "compensation_flags": []
+        }
+      }
+    },
+    {
+      "id": "coordinate_out_of_bounds",
+      "expect": "schema_fail",
+      "payload": {
+        "source": "mediapipe_blazepose_mock",
+        "timestamp_ms": 1400,
+        "exercise_code": "knee_flexion_seated",
+        "frame_id": "bad-002",
+        "landmarks": [
+          { "name": "LEFT_HIP", "x": 1.5, "y": 0.55, "z": 0.01, "visibility": 0.98 },
+          { "name": "LEFT_KNEE", "x": 0.44, "y": 0.72, "z": 0.02, "visibility": 0.96 },
+          { "name": "LEFT_ANKLE", "x": 0.45, "y": 0.88, "z": 0.00, "visibility": 0.94 }
+        ],
+        "derived": {
+          "primary_joint": "LEFT_KNEE",
+          "angle_deg": 95.2,
+          "confidence": 0.91,
+          "rep_candidate": false,
+          "compensation_flags": []
+        }
+      }
+    },
+    {
+      "id": "angle_impossible",
+      "expect": "schema_fail",
+      "payload": {
+        "source": "mediapipe_blazepose_mock",
+        "timestamp_ms": 1500,
+        "exercise_code": "knee_flexion_seated",
+        "frame_id": "bad-003",
+        "landmarks": [
+          { "name": "LEFT_HIP", "x": 0.42, "y": 0.55, "z": 0.01, "visibility": 0.98 },
+          { "name": "LEFT_KNEE", "x": 0.44, "y": 0.72, "z": 0.02, "visibility": 0.96 },
+          { "name": "LEFT_ANKLE", "x": 0.45, "y": 0.88, "z": 0.00, "visibility": 0.94 }
+        ],
+        "derived": {
+          "primary_joint": "LEFT_KNEE",
+          "angle_deg": 400,
+          "confidence": 0.91,
+          "rep_candidate": true,
+          "compensation_flags": []
+        }
+      }
+    },
+    {
+      "id": "low_confidence_counted_as_rep",
+      "expect": "clinical_fail",
+      "note": "Schema may pass; heuristic engine must reject rep credit",
+      "payload": {
+        "source": "mediapipe_blazepose_mock",
+        "timestamp_ms": 1600,
+        "exercise_code": "knee_flexion_seated",
+        "frame_id": "bad-004",
+        "landmarks": [
+          { "name": "LEFT_HIP", "x": 0.42, "y": 0.55, "z": 0.01, "visibility": 0.40 },
+          { "name": "LEFT_KNEE", "x": 0.44, "y": 0.72, "z": 0.02, "visibility": 0.35 },
+          { "name": "LEFT_ANKLE", "x": 0.45, "y": 0.88, "z": 0.00, "visibility": 0.30 }
+        ],
+        "derived": {
+          "primary_joint": "LEFT_KNEE",
+          "angle_deg": 100.0,
+          "confidence": 0.32,
+          "rep_candidate": true,
+          "compensation_flags": []
+        }
+      }
+    }
+  ]
+}

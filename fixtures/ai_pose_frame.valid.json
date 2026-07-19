@@ -1,0 +1,21 @@
+{
+  "source": "mediapipe_blazepose_mock",
+  "timestamp_ms": 1200,
+  "exercise_code": "knee_flexion_seated",
+  "frame_id": "00000042",
+  "landmarks": [
+    { "name": "LEFT_HIP", "x": 0.42, "y": 0.55, "z": 0.01, "visibility": 0.98 },
+    { "name": "LEFT_KNEE", "x": 0.44, "y": 0.72, "z": 0.02, "visibility": 0.96 },
+    { "name": "LEFT_ANKLE", "x": 0.45, "y": 0.88, "z": 0.00, "visibility": 0.94 },
+    { "name": "LEFT_SHOULDER", "x": 0.40, "y": 0.32, "z": -0.02, "visibility": 0.97 },
+    { "name": "RIGHT_SHOULDER", "x": 0.58, "y": 0.31, "z": -0.02, "visibility": 0.97 },
+    { "name": "RIGHT_HIP", "x": 0.56, "y": 0.54, "z": 0.01, "visibility": 0.98 }
+  ],
+  "derived": {
+    "primary_joint": "LEFT_KNEE",
+    "angle_deg": 95.2,
+    "confidence": 0.91,
+    "rep_candidate": false,
+    "compensation_flags": []
+  }
+}

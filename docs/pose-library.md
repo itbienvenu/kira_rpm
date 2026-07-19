@@ -9,9 +9,16 @@ Exercises are defined in a centralized catalog (e.g. `backend/data/pose_library.
 
 ## 1. File location (target)
 
-- Canonical: `backend/data/pose_library.json` (served/cached to clients)
-- Optional mirror for mobile bundling during offline use — must stay versioned with the backend file
+| Role | Path |
+| :--- | :--- |
+| **Mock catalog (use now)** | `fixtures/pose_library.mock.json` |
+| **JSON Schema** | `schemas/pose_library.schema.json` |
+| **Production catalog (later)** | `backend/data/pose_library.json` |
+| **AI frame validation** | `schemas/ai_pose_frame.schema.json` + `fixtures/ai_pose_frame.*.json` |
 
+See [13-mock-data-and-ai-validation.md](13-mock-data-and-ai-validation.md).
+
+Optional mobile mirror for offline — must stay versioned with the backend/catalog file.
 ---
 
 ## 2. Root shape

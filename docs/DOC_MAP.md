@@ -44,6 +44,7 @@ Legacy root files (`ARCHITECTURE.md`, `API_GUIDELINES.md`, `SECURITY.md`) are re
 | :--- | :--- |
 | Entities & offline sync | [data-model.md](data-model.md) |
 | Exercise JSON schema | [pose-library.md](pose-library.md) |
+| Mock fixtures & AI validation schemas | [13-mock-data-and-ai-validation.md](13-mock-data-and-ai-validation.md), `fixtures/`, `schemas/` |
 | How to run monorepo | [../README.md](../README.md) |
 
 ## Agent skills
