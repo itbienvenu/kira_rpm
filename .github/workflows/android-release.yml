@@ -1,0 +1,120 @@
+name: Android APK Release
+
+# Builds a sideloadable debug APK (MediaPipe + Wi‑Fi API URL) and publishes a GitHub Release.
+on:
+  workflow_dispatch:
+    inputs:
+      api_base_url:
+        description: "Phone API base URL (PC Wi‑Fi IP while testing locally)"
+        required: true
+        default: "http://192.168.1.178:8000"
+      version:
+        description: "Release tag (must be unique)"
+        required: true
+        default: "mobile-v0.1.0"
+  push:
+    tags:
+      - "mobile-v*"
+
+permissions:
+  contents: write
+
+env:
+  EXPO_PUBLIC_API_BASE_URL: ${{ github.event.inputs.api_base_url || 'http://192.168.1.178:8000' }}
+
+jobs:
+  build-apk:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install mobile dependencies
+        working-directory: mobile
+        run: npm ci
+
+      - name: Verify MediaPipe model assets
+        working-directory: mobile
+        run: |
+          test -f assets/hand_landmarker.task
+          test -f assets/pose_landmarker_lite.task
+          ls -lh assets/*.task
+
+      - name: Expo prebuild (Android)
+        working-directory: mobile
+        env:
+          CI: true
+          EXPO_PUBLIC_API_BASE_URL: ${{ env.EXPO_PUBLIC_API_BASE_URL }}
+        run: npx expo prebuild --platform android --clean
+
+      - name: Assemble debug APK
+        working-directory: mobile/android
+        env:
+          ORG_GRADLE_PROJECT_reactNativeArchitectures: arm64-v8a
+          GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -Dorg.gradle.daemon=false"
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Stage APK
+        run: |
+          mkdir -p mobile/dist
+          SRC=$(ls mobile/android/app/build/outputs/apk/debug/*.apk | head -1)
+          DEST="mobile/dist/kira-rpm-patient-${{ github.event.inputs.version || github.ref_name }}-debug.apk"
+          cp "$SRC" "$DEST"
+          echo "API_BASE_URL=${{ env.EXPO_PUBLIC_API_BASE_URL }}" > mobile/dist/BUILD_INFO.txt
+          echo "COMMIT=${{ github.sha }}" >> mobile/dist/BUILD_INFO.txt
+          ls -lh mobile/dist/
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kira-rpm-patient-apk
+          path: |
+            mobile/dist/*.apk
+            mobile/dist/BUILD_INFO.txt
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.version || github.ref_name }}
+          name: Kira RPM Patient ${{ github.event.inputs.version || github.ref_name }}
+          body: |
+            ## Patient Android APK (debug)
+
+            - On-device **MediaPipe** pose (not Expo Go)
+            - API URL baked into this build: `${{ env.EXPO_PUBLIC_API_BASE_URL }}`
+            - Phone and PC must be on the **same Wi‑Fi** for local backend testing
+            - Backend must listen with `--host 0.0.0.0 --port 8000`
+
+            ### Install
+            1. Download the `.apk` below
+            2. Allow install from unknown sources if prompted
+            3. Open the app → login `patient@kira.rw` / `securepass1`
+          files: |
+            mobile/dist/*.apk
+            mobile/dist/BUILD_INFO.txt
+          draft: false
+          prerelease: true
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
