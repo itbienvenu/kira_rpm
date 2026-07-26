@@ -1,7 +1,12 @@
 name: Android APK Release
 
-# Builds a sideloadable debug APK (MediaPipe + Wi‑Fi API URL) and publishes a GitHub Release.
+# Builds a standalone release APK (MediaPipe + Wi‑Fi API URL) — opens without Expo/QR/Metro.
+# Push to mobile-app starts a build. Tags / manual run also create a GitHub Release.
 on:
+  push:
+    branches: [mobile-app]
+    tags:
+      - "mobile-v*"
   workflow_dispatch:
     inputs:
       api_base_url:
@@ -12,9 +17,6 @@ on:
         description: "Release tag (must be unique)"
         required: true
         default: "mobile-v0.1.0"
-  push:
-    tags:
-      - "mobile-v*"
 
 permissions:
   contents: write
@@ -31,6 +33,19 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Resolve build version
+        id: ver
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            V="${{ github.event.inputs.version }}"
+          elif [[ "${{ github.ref }}" == refs/tags/* ]]; then
+            V="${{ github.ref_name }}"
+          else
+            V="mobile-build-${{ github.run_number }}"
+          fi
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          echo "Resolved version: $V"
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -66,21 +81,24 @@ jobs:
           EXPO_PUBLIC_API_BASE_URL: ${{ env.EXPO_PUBLIC_API_BASE_URL }}
         run: npx expo prebuild --platform android --clean
 
-      - name: Assemble debug APK
+      - name: Assemble release APK (standalone — no Metro needed on phone)
         working-directory: mobile/android
         env:
           ORG_GRADLE_PROJECT_reactNativeArchitectures: arm64-v8a
           GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -Dorg.gradle.daemon=false"
-        run: ./gradlew assembleDebug --no-daemon --stacktrace
+        run: |
+          # Debug keystore is fine for local/sideload testing
+          ./gradlew assembleRelease --no-daemon --stacktrace
 
       - name: Stage APK
         run: |
           mkdir -p mobile/dist
-          SRC=$(ls mobile/android/app/build/outputs/apk/debug/*.apk | head -1)
-          DEST="mobile/dist/kira-rpm-patient-${{ github.event.inputs.version || github.ref_name }}-debug.apk"
+          SRC=$(ls mobile/android/app/build/outputs/apk/release/*.apk | head -1)
+          DEST="mobile/dist/kira-rpm-patient-${{ steps.ver.outputs.version }}.apk"
           cp "$SRC" "$DEST"
           echo "API_BASE_URL=${{ env.EXPO_PUBLIC_API_BASE_URL }}" > mobile/dist/BUILD_INFO.txt
           echo "COMMIT=${{ github.sha }}" >> mobile/dist/BUILD_INFO.txt
+          echo "VERSION=${{ steps.ver.outputs.version }}" >> mobile/dist/BUILD_INFO.txt
           ls -lh mobile/dist/
 
       - name: Upload APK artifact
@@ -94,10 +112,11 @@ jobs:
           retention-days: 30
 
       - name: Create GitHub Release
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.event.inputs.version || github.ref_name }}
-          name: Kira RPM Patient ${{ github.event.inputs.version || github.ref_name }}
+          tag_name: ${{ steps.ver.outputs.version }}
+          name: Kira RPM Patient ${{ steps.ver.outputs.version }}
           body: |
             ## Patient Android APK (debug)
 
