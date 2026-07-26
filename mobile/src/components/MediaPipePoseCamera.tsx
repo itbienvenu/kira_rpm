@@ -13,7 +13,9 @@ import {
   type ExerciseJointConfig,
 } from "../domain/mediapipe-landmarks";
 import type { PoseFrameSample } from "../domain/joint-angle";
-import "../types/mediapipe-global";
+import type { Frame } from "react-native-vision-camera";
+
+declare function detectHandLandmarks(frame: Frame): HandDetectionResult | null;
 
 type Props = {
   active: boolean;
