@@ -1,6 +1,6 @@
 name: Android APK Release
 
-# Builds a sideloadable debug APK (MediaPipe + Wi‑Fi API URL).
+# Builds a standalone release APK (MediaPipe + Wi‑Fi API URL) — opens without Expo/QR/Metro.
 # Push to mobile-app starts a build. Tags / manual run also create a GitHub Release.
 on:
   push:
@@ -81,18 +81,20 @@ jobs:
           EXPO_PUBLIC_API_BASE_URL: ${{ env.EXPO_PUBLIC_API_BASE_URL }}
         run: npx expo prebuild --platform android --clean
 
-      - name: Assemble debug APK
+      - name: Assemble release APK (standalone — no Metro needed on phone)
         working-directory: mobile/android
         env:
           ORG_GRADLE_PROJECT_reactNativeArchitectures: arm64-v8a
           GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -Dorg.gradle.daemon=false"
-        run: ./gradlew assembleDebug --no-daemon --stacktrace
+        run: |
+          # Debug keystore is fine for local/sideload testing
+          ./gradlew assembleRelease --no-daemon --stacktrace
 
       - name: Stage APK
         run: |
           mkdir -p mobile/dist
-          SRC=$(ls mobile/android/app/build/outputs/apk/debug/*.apk | head -1)
-          DEST="mobile/dist/kira-rpm-patient-${{ steps.ver.outputs.version }}-debug.apk"
+          SRC=$(ls mobile/android/app/build/outputs/apk/release/*.apk | head -1)
+          DEST="mobile/dist/kira-rpm-patient-${{ steps.ver.outputs.version }}.apk"
           cp "$SRC" "$DEST"
           echo "API_BASE_URL=${{ env.EXPO_PUBLIC_API_BASE_URL }}" > mobile/dist/BUILD_INFO.txt
           echo "COMMIT=${{ github.sha }}" >> mobile/dist/BUILD_INFO.txt
