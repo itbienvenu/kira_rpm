@@ -41,7 +41,7 @@
     "@babel/preset-typescript": "^7.29.7",
     "@types/react": "~19.2.2",
     "@types/uuid": "^10.0.0",
-    "typescript": "~6.0.3"
+    "typescript": "~5.9.2"
   },
   "scripts": {
     "start": "expo start",
