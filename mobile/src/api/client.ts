@@ -20,6 +20,10 @@ apiClient.interceptors.request.use(async (config) => {
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
+  // Free ngrok serves an interstitial HTML page unless this header is set
+  if (API_BASE_URL.includes("ngrok")) {
+    config.headers["ngrok-skip-browser-warning"] = "true";
+  }
   return config;
 });
 
